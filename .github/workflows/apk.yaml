@@ -2,20 +2,24 @@ name: Build QuickLoad APK
 
 on:
   workflow_dispatch:
+
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Build Android APK
+    name: Build ARM64 APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Build APK
+      - name: Build QuickLoad
         id: build
         uses: flet-dev/flet-build-action@v1
         with:
@@ -23,11 +27,12 @@ jobs:
           runner-python-version: "3.14"
           bundled-python-version: "3.14"
           build-number: ${{ github.run_number }}
+          extra-args: "--arch arm64-v8a"
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: QuickLoad-APK
+          name: QuickLoad-ARM64-APK
           path: ${{ steps.build.outputs.archive-path }}
           archive: false
           if-no-files-found: error

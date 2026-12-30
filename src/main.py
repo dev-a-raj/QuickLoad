@@ -1,6 +1,7 @@
 import threading
 import flet as ft
 import yt_dlp
+import asyncio
 from app import*
 def main(page: ft.Page):
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER

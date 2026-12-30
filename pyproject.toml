@@ -46,3 +46,6 @@ bgcolor_light = "#FFFFFF"
 bgcolor_dark = "#121212"
 prepare_message = "Preparing QuickLoad..."
 startup_message = "Starting QuickLoad..."
+
+[tool.flet.android]
+target_arch = ["arm64-v8a"]

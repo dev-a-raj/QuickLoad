@@ -1,7 +1,7 @@
-from curses import flash
 import flet as ft
 import yt_dlp
 import os
+import asyncio
 #Basic Functions
 def show_snackbar(page,message):
     page.show_dialog(ft.SnackBar(ft.Text(message)))
@@ -39,7 +39,7 @@ def search(text, status, ring):
 
 async def get_downloads(page):
     storage = ft.StoragePaths()
-    return await storage.get_application_support_directory()
+    return await storage.get_downloads_directory()
 
 
 def download_sync(url, output_path):
