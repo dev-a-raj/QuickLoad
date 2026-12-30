@@ -38,7 +38,7 @@ path = "src"
 name = "spinkit"
 
 [tool.flet.boot_screen.spinkit]
-spinner = "Wave"
+spinner = "SpinningLines"
 spinner_color_light = "#2196F3"
 spinner_color_dark = "#64B5F6"
 spinner_size = 60
