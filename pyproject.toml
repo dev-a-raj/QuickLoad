@@ -1,0 +1,48 @@
+[project]
+name = "quickload-repo"
+version = "0.1.0"
+description = "QuickLoad - Audio Downloader"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "AuraWay" }
+]
+dependencies = [
+    "flet>=0.86.5",
+    "yt-dlp",
+    "flet-spinkit"
+]
+
+[dependency-groups]
+dev = [
+    "flet-cli>=0.86.5",
+    "flet-desktop>=0.86.5",
+    "flet-web>=0.86.5",
+    "flet[test]>=0.86.5",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.flet]
+org = "com.auraway"
+product = "QuickLoad"
+company = "AuraWay"
+copyright = "Copyright (C) 2026 AuraWay"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.boot_screen]
+name = "spinkit"
+
+[tool.flet.boot_screen.spinkit]
+spinner = "Wave"
+spinner_color_light = "#2196F3"
+spinner_color_dark = "#64B5F6"
+spinner_size = 60
+bgcolor_light = "#FFFFFF"
+bgcolor_dark = "#121212"
+prepare_message = "Preparing QuickLoad..."
+startup_message = "Starting QuickLoad..."
