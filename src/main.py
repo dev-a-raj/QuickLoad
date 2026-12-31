@@ -3,6 +3,8 @@ import flet as ft
 import yt_dlp
 import asyncio
 from app import*
+from ctrls import*
+
 def main(page: ft.Page):
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.theme = ft.Theme(color_scheme_seed=ft.Colors.BLUE_500)
@@ -15,6 +17,10 @@ def main(page: ft.Page):
         elevation=2
     )
     """Appbar"""
+
+    
+    file_picker = ft.FilePicker()
+    page.services.append(file_picker)
     storage=ft.SharedPreferences()
 
     search_page=ft.Container(
@@ -25,24 +31,25 @@ def main(page: ft.Page):
                     border_color=ft.Colors.BLUE_400, 
                     border_radius=15, 
                     keyboard_type=ft.KeyboardType.WEB_SEARCH,
-                    on_submit=lambda e: search(e, search_status, search_loader)
+                    on_submit=lambda e: threading.Thread(target=search, args=[e, page, search_status, search_stat_cont]).start()
                 ),
-                ft.Column(
+                search_stat_cont:=ft.Column(
                     controls=[
                         search_status:=ft.Text("Search to see results."),
                         search_loader:=ft.ProgressRing(visible=False)
                     ],
                     expand=True,
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                    alignment=ft.MainAxisAlignment.CENTER
+                    scroll=ft.ScrollMode.AUTO
                 ),
-                
             ], expand=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         ), expand=True
     )
     """Search Page"""
+
     async def download_async(e):
-        await download(page, url_inp.value, download_status)
+        download_status.value="Downloading..."
+        await download(page, url_inp.value, download_status, file_picker)
     download_card=ft.Card(
         content=ft.Container(
             content=ft.Column(
